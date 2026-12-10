@@ -22,6 +22,7 @@ import InquiryBoard from './components/InquiryBoard';
 import CareAdmin from './components/CareAdmin';
 import HomeHero from './components/HomeHero';
 import TopicPage from './components/TopicPage';
+import ShortDrama from './components/ShortDrama';
 
 const careInstitutions = [
   {
@@ -861,7 +862,7 @@ const MainApp = () => {
           )}
           {view === 'topic_dev' && <TopicPage topicKey="유아발달" onHome={() => setView('home')} />}
           {view === 'topic_emotion' && <TopicPage topicKey="정서심리" onHome={() => setView('home')} />}
-          {view === 'topic_bridge' && <TopicPage topicKey="이음교육" onHome={() => setView('home')} />}
+          {view === 'topic_bridge' && <TopicPage topicKey="이음교육" onHome={() => setView('home')} />}            {view === 'short_drama' && <ShortDrama onHome={() => setView('home')} />}
 
           {view === 'resource_map' && (
              <ResourceMap 
