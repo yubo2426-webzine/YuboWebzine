@@ -1,9 +1,9 @@
-import { Compass, HeartHandshake, Baby, Sparkles, School } from 'lucide-react';
+import { Compass, HeartHandshake, Baby, Sparkles, School, Clapperboard } from 'lucide-react';
 
 // ─────────────────────────────────────────────
-// 5개 사업 정보 (단일 관리 지점)
+// 사업 및 홍보 메뉴 정보 (단일 관리 지점)
 //
-//  key   : Supabase topic_pages 테이블의 topic 값
+//  key   : Supabase topic_pages 테이블의 topic 값 (숏폼드라마 제외)
 //  view  : App.tsx의 화면 식별자 (주소창에 노출되므로 영문)
 //  index : 인덱스 문구
 //  sub   : 사업명
@@ -19,6 +19,15 @@ export interface Topic {
 }
 
 export const TOPICS: Topic[] = [
+  {
+    key: '숏폼드라마',
+    view: 'short_drama',
+    index: '눈 떠보니 내가 다섯 살',
+    sub: '무슨 사업인지 궁금해요',
+    icon: Clapperboard,
+    accent: 'bg-violet-50 dark:bg-violet-950/40',
+    iconColor: 'text-violet-500',
+  },
   {
     key: '체험자원',
     view: 'resource_map',
