@@ -315,12 +315,12 @@ const MainApp = () => {
   // 숏폼 드라마 홍보 팝업: 오늘 하루 보지 않기를 선택한 경우 날짜가 바뀌면 다시 표시
   const [isShortDramaPopupOpen, setIsShortDramaPopupOpen] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
-    const hiddenDate = localStorage.getItem('shortDramaPopupHiddenDate');
+    const hiddenDate = localStorage.getItem('shortDramaPosterPopupHiddenDate');
     return hiddenDate !== new Date().toISOString().slice(0, 10);
   });
   const closeShortDramaPopup = () => setIsShortDramaPopupOpen(false);
   const hideShortDramaPopupToday = () => {
-    localStorage.setItem('shortDramaPopupHiddenDate', new Date().toISOString().slice(0, 10));
+    localStorage.setItem('shortDramaPosterPopupHiddenDate', new Date().toISOString().slice(0, 10));
     setIsShortDramaPopupOpen(false);
   };
 
@@ -664,28 +664,25 @@ const MainApp = () => {
     <div className="flex flex-col min-h-screen bg-white dark:bg-slate-900 font-sans text-slate-800 dark:text-slate-100 transition-colors">
        
        {isShortDramaPopupOpen && !isWelcomeModalOpen && view === 'home' && (
-         <div className="fixed inset-0 z-[210] flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm" role="presentation"
+         <div className="fixed inset-0 z-[210] flex items-center justify-center bg-slate-950/65 p-3 backdrop-blur-sm" role="presentation"
            onMouseDown={(event) => { if (event.target === event.currentTarget) closeShortDramaPopup(); }}>
-           <section className="relative flex max-h-[94vh] w-full max-w-[min(92vw,680px)] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
-             role="dialog" aria-modal="true" aria-label="2026년 유보통합 사업 홍보">
+           <section role="dialog" aria-modal="true" aria-label="2026년 유보통합 사업, 눈 떠보니 5살이 됐다"
+             className="relative w-full overflow-y-auto rounded-[1.4rem] border border-white/25 bg-[#0c2346] text-white shadow-2xl"
+             style={{ maxWidth: 'min(440px, 92vw, calc((100dvh - 134px) * 0.88))', maxHeight: '94dvh' }}>
              <button type="button" onClick={closeShortDramaPopup} aria-label="팝업 닫기"
-               className="absolute right-3 top-3 z-10 rounded-full bg-white/95 p-2 text-slate-700 shadow-md"><X size={22} /></button>
-             <div className="bg-sky-50 px-8 py-12 text-center">
-               <p className="mb-4 font-bold text-sky-700">2026년 유보통합 사업</p>
-               <h2 className="mb-4 text-3xl font-black text-slate-900 sm:text-4xl">눈 떠보니<br />5살이 됐다</h2>
-               <p className="mb-6 text-slate-600">유보통합 홍보 숏폼 드라마</p>
-               <button type="button"
-                 onClick={() => { closeShortDramaPopup(); setView('short_drama'); }}
-                 className="rounded-xl bg-sky-600 px-6 py-3 font-bold text-white hover:bg-sky-700">
-                 드라마 보러가기 →
+               className="absolute right-3 top-3 z-10 rounded-full bg-slate-950/65 p-2 text-white hover:bg-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><X size={22} /></button>
+             <img src="/short-drama-popup.webp" alt="2026년 유보통합 사업 · 4부작 숏폼 드라마. 직장인이었던 내가 눈 떠보니 5살? 눈 떠보니 5살이 됐다."
+               className="block w-full object-cover object-top" style={{ aspectRatio: '900 / 1015' }} />
+             <div className="px-6 pb-4 text-center">
+               <p className="mb-3 text-sm font-medium text-slate-100">매주 새로운 에피소드 공개</p>
+               <button type="button" onClick={() => { closeShortDramaPopup(); setView('short_drama'); }}
+                 className="flex w-full items-center justify-center gap-2 rounded-full bg-[#56f4d1] px-4 py-3 text-lg font-black text-[#0c2346] hover:bg-[#8bffe6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+                 <span aria-hidden="true">▶</span> 지금 보러가기
                </button>
              </div>
-             <div className="flex items-center justify-between gap-3 border-t border-slate-100 px-4 py-3 sm:px-6">
-               <p className="text-xs text-slate-500 sm:text-sm">매주 새로운 에피소드 공개</p>
-               <div className="flex shrink-0 items-center gap-2">
-                 <button type="button" onClick={closeShortDramaPopup} className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700">닫기</button>
-                 <button type="button" onClick={hideShortDramaPopupToday} className="rounded-lg bg-slate-800 px-3 py-2 text-sm font-semibold text-white">오늘 하루 보지 않기</button>
-               </div>
+             <div className="mx-5 flex items-center justify-between border-t border-white/25 py-3 text-sm">
+               <button type="button" onClick={hideShortDramaPopupToday} className="rounded px-2 py-1 text-white hover:text-[#56f4d1]">오늘 하루 보지 않기</button>
+               <button type="button" onClick={closeShortDramaPopup} className="rounded px-2 py-1 text-white hover:text-[#56f4d1]">닫기</button>
              </div>
            </section>
          </div>
