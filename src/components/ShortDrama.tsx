@@ -4,7 +4,7 @@ import VideoEmbed from './VideoEmbed';
 
 const episodes = [
   { number: 1, title: '5살이 되다', youtubeId: 'eOELi_776jI', published: true },
-  { number: 2, title: '책을 읽었을 뿐인데 목격자가 됐다', youtubeId: '', published: false },
+  { number: 2, title: '5살이 됐을 뿐인데 목격자가 됐다', youtubeId: 'UN0XtqkNWFY', published: true },
   { number: 3, title: '키 재러 올라갔는데, 속마음까지 들켰다', youtubeId: '', published: false },
   { number: 4, title: '국민학교 졸업했는데, 초등학생이 나보고 동생이래', youtubeId: '', published: false },
 ];
@@ -12,7 +12,7 @@ const episodes = [
 interface ShortDramaProps { onHome?: () => void; }
 
 export default function ShortDrama({ onHome }: ShortDramaProps) {
-  const [selected, setSelected] = useState(1);
+  const [selected, setSelected] = useState(2);
   const episode = episodes.find(e => e.number === selected && e.published && e.youtubeId);
   if (!onHome) return null;
   return (
@@ -48,3 +48,4 @@ export default function ShortDrama({ onHome }: ShortDramaProps) {
     </section>
   );
 }
+
