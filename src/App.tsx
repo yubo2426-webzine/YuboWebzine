@@ -315,12 +315,12 @@ const MainApp = () => {
   // 숏폼 드라마 홍보 팝업: 오늘 하루 보지 않기를 선택한 경우 날짜가 바뀌면 다시 표시
   const [isShortDramaPopupOpen, setIsShortDramaPopupOpen] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
-    const hiddenDate = localStorage.getItem('shortDramaPosterPopupHiddenDate');
+    const hiddenDate = localStorage.getItem('shortDramaPosterPopupHiddenDateEp02');
     return hiddenDate !== new Date().toISOString().slice(0, 10);
   });
   const closeShortDramaPopup = () => setIsShortDramaPopupOpen(false);
   const hideShortDramaPopupToday = () => {
-    localStorage.setItem('shortDramaPosterPopupHiddenDate', new Date().toISOString().slice(0, 10));
+    localStorage.setItem('shortDramaPosterPopupHiddenDateEp02', new Date().toISOString().slice(0, 10));
     setIsShortDramaPopupOpen(false);
   };
 
@@ -668,16 +668,16 @@ const MainApp = () => {
            onMouseDown={(event) => { if (event.target === event.currentTarget) closeShortDramaPopup(); }}>
            <section role="dialog" aria-modal="true" aria-label="2026년 유보통합 사업, 눈 떠보니 5살이 됐다"
              className="relative w-full overflow-y-auto rounded-[1.4rem] border border-white/25 bg-[#0c2346] text-white shadow-2xl"
-             style={{ maxWidth: 'min(440px, 92vw, calc((100dvh - 134px) * 0.88))', maxHeight: '94dvh' }}>
+             style={{ maxWidth: 'min(440px, 92vw, calc((100dvh - 150px) * 0.7076))', maxHeight: '94dvh' }}>
              <button type="button" onClick={closeShortDramaPopup} aria-label="팝업 닫기"
                className="absolute right-3 top-3 z-10 rounded-full bg-slate-950/65 p-2 text-white hover:bg-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><X size={22} /></button>
-             <img src="/short-drama-popup.webp" alt="2026년 유보통합 사업 · 4부작 숏폼 드라마. 직장인이었던 내가 눈 떠보니 5살? 눈 떠보니 5살이 됐다."
-               className="block w-full object-cover object-top" style={{ aspectRatio: '900 / 1015' }} />
+             <img src="/EP02_포스터.png" alt="눈 떠보니 5살이 됐다 2화. 5살이 됐을 뿐인데 목격자가 됐다."
+               className="block w-full object-contain" style={{ aspectRatio: '1055 / 1491' }} />
              <div className="px-6 pb-4 text-center">
-               <p className="mb-3 text-sm font-medium text-slate-100">매주 새로운 에피소드 공개</p>
+               <p className="mb-3 text-sm font-medium text-slate-100">2화 공개</p>
                <button type="button" onClick={() => { closeShortDramaPopup(); setView('short_drama'); }}
                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#56f4d1] px-4 py-3 text-lg font-black text-[#0c2346] hover:bg-[#8bffe6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
-                 <span aria-hidden="true">▶</span> 지금 보러가기
+                 <span aria-hidden="true">▶</span> 2화 보러가기
                </button>
              </div>
              <div className="mx-5 flex items-center justify-between border-t border-white/25 py-3 text-sm">
@@ -969,3 +969,4 @@ const MainApp = () => {
 };
 
 export default function App() { return <MainApp />; }
+
